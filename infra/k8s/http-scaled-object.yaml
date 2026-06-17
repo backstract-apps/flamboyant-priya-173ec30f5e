@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: flamboyant-priya-173ec30f5e-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-b83a52-coll-481849e99290460ca17a929eba0232db/ # e.g. /infallible-naveen-... flamboyant-priya-173ec30f5e/
+  scaleTargetRef:
+    name: flamboyant-priya-173ec30f5e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: flamboyant-priya-173ec30f5e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
